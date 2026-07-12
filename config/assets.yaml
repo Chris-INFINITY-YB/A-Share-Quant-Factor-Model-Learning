@@ -1,0 +1,23 @@
+target:
+  symbol: "588000"
+  exchange: "SSE"
+  listing_date: "2020-09-28"
+
+benchmark:
+  symbol: "000688"
+  name: "科创50"
+
+data:
+  start_date: "20200928"
+  timezone: "Asia/Shanghai"
+  raw_format: "parquet"
+  curated_format: "parquet"
+  # 上交所接口展示的基金份额按“万份”计，Curated 统一换算成“份”。
+  sse_share_unit_multiplier: 10000
+
+fetch:
+  max_retries: 3
+  retry_backoff_seconds: 2
+  request_interval_seconds: 1
+  request_jitter_seconds: 0.5
+

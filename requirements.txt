@@ -1,0 +1,7 @@
+akshare>=1.18.38,<2
+pandas>=2.2,<3
+pyarrow>=18,<24
+PyYAML>=6,<7
+tenacity>=9,<10
+pytest>=8,<10
+
