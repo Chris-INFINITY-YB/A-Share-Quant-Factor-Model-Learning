@@ -4,6 +4,7 @@ data/reports/*.json
 data/reports/*.csv
 *.parquet
 .env
+.venv/
 __pycache__/
 .pytest_cache/
 *.py[cod]

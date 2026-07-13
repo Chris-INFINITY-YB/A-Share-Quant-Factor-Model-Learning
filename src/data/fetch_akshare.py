@@ -113,6 +113,24 @@ class AkshareClient:
             {"日期", "开盘", "最高", "最低", "收盘"},
         )
 
+    def sse_market_summary(self, date: str) -> FetchResult:
+        return self.fetch("stock_sse_deal_daily", {"date": date}, {"单日情况", "股票"})
+
+    def szse_market_summary(self, date: str) -> FetchResult:
+        return self.fetch("stock_szse_summary", {"date": date}, {"证券类别", "成交金额"})
+
+    def northbound(self) -> FetchResult:
+        return self.fetch(
+            "stock_hsgt_hist_em", {"symbol": "北向资金"}, {"日期", "当日成交净买额"}
+        )
+
+    def interest_rate(self, market: str, symbol: str, indicator: str) -> FetchResult:
+        return self.fetch(
+            "rate_interbank",
+            {"market": market, "symbol": symbol, "indicator": indicator},
+            {"报告日", "利率"},
+        )
+
     def sse_shares(self, date: str) -> FetchResult:
         return self.fetch("fund_etf_scale_sse", {"date": date}, {"基金代码", "统计日期", "基金份额"})
 
@@ -132,4 +150,3 @@ class AkshareClient:
             {"year": str(year), "page": -1},
             {"基金代码", "拆分折算日", "拆分类型", "拆分折算"},
         )
-

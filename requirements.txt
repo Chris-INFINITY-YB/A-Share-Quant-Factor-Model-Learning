@@ -1,7 +1,6 @@
-akshare>=1.18.38,<2
-pandas>=2.2,<3
-pyarrow>=18,<24
-PyYAML>=6,<7
-tenacity>=9,<10
-pytest>=8,<10
-
+akshare==1.18.38
+pandas==2.2.3
+pyarrow==19.0.0
+PyYAML==6.0.2
+tenacity==9.0.0
+pytest==8.3.4

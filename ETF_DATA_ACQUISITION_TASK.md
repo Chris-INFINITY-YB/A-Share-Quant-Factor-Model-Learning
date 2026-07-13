@@ -35,7 +35,7 @@ python scripts/update_daily.py --symbol <ETF代码>
 3. ETF 历史单位净值和累计净值。
 4. ETF 基金份额。
 5. ETF 分红、拆分及份额折算事件。
-6. 标的指数日线；默认使用科创50指数 `000688`。
+6. 标的指数日线；默认使用上证科创板半导体材料设备主题指数 `950125`。
 7. 每批数据的来源、请求参数、抓取时间、版本和质量信息。
 
 ### 2.2 暂不纳入本次任务
@@ -188,13 +188,16 @@ __pycache__/
 
 ```yaml
 target:
-  symbol: "<ETF代码>"
+  symbol: "588170"
+  name: "华夏上证科创板半导体材料设备主题ETF"
   exchange: "SSE"
-  listing_date: "<YYYY-MM-DD>"
+  listing_date: "2025-04-08"
+  underlying_index: "950125"
+  underlying_index_name: "上证科创板半导体材料设备主题指数"
 
-benchmark:
-  symbol: "000688"
-  name: "科创50"
+market_index:
+  symbol: "000300"
+  name: "沪深300"
 
 data:
   start_date: "<YYYYMMDD>"
@@ -209,7 +212,7 @@ fetch:
   request_jitter_seconds: 0.5
 ```
 
-如果目标 ETF 并非跟踪科创50，应将 `benchmark.symbol` 改为基金合同约定的标的指数。ETF 名称包含“科创”不代表它必然跟踪 `000688`。
+本项目固定研究 `588170`，其基金合同标的指数为 `950125`；代码、名称、上市日与指数元数据必须成组修改，禁止仅覆盖 ETF 代码。
 
 ---
 
@@ -301,11 +304,11 @@ nav = ak.fund_etf_fund_info_em(
 
 ### 7.4 基准指数日线
 
-默认科创50指数：
+默认上证科创板半导体材料设备主题指数：
 
 ```python
 benchmark = ak.stock_zh_index_hist_csindex(
-    symbol="000688",
+    symbol="950125",
     start_date="<YYYYMMDD>",
     end_date="<YYYYMMDD>",
 )
@@ -633,7 +636,7 @@ data/reports/data_quality.json
 ```json
 {
   "symbol": "<ETF代码>",
-  "benchmark": "000688",
+  "benchmark": "950125",
   "start_date": "<YYYY-MM-DD>",
   "end_date": "<YYYY-MM-DD>",
   "raw_daily_rows": 0,
@@ -726,7 +729,7 @@ data/reports/data_quality.json
 
 1. 获取 ETF 未复权日线。
 2. 获取 ETF 后复权日线。
-3. 获取科创50指数日线。
+3. 获取上证科创板半导体材料设备主题指数日线。
 4. 保存 Raw 文件及元数据。
 
 ### 阶段 C：ETF 特有数据
@@ -760,7 +763,7 @@ data/reports/data_quality.json
 - [ ] ETF 未复权日线成功保存。
 - [ ] ETF 后复权日线成功保存。
 - [ ] 历史 NAV 成功保存。
-- [ ] 科创50指数日线成功保存。
+- [ ] 上证科创板半导体材料设备主题指数日线成功保存。
 - [ ] ETF 份额至少完成最近一年回填，并支持继续断点回填。
 - [ ] 分红和拆分事件完成抓取或确认目标 ETF 无相关事件。
 - [ ] Raw 数据与元数据能够对应。

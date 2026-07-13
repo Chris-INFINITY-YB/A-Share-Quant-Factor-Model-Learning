@@ -9,10 +9,10 @@ from src.data.normalize import normalize_benchmark, normalize_etf_daily, normali
 def test_dataset_builds_when_all_share_requests_failed() -> None:
     now = datetime(2025, 1, 3, tzinfo=timezone.utc)
     daily_source = pd.DataFrame({"日期": ["2025-01-02"], "开盘": [1], "最高": [2], "最低": [1], "收盘": [2], "成交量": [1], "成交额": [1]})
-    raw = normalize_etf_daily(daily_source, "588000", "raw", now)
-    hfq = normalize_etf_daily(daily_source, "588000", "hfq", now)
-    nav = normalize_nav(pd.DataFrame({"净值日期": ["2025-01-02"], "单位净值": [1], "累计净值": [1], "日增长率": [0]}), "588000", now, "Asia/Shanghai")
-    benchmark = normalize_benchmark(daily_source, "000688", now)
+    raw = normalize_etf_daily(daily_source, "588170", "raw", now)
+    hfq = normalize_etf_daily(daily_source, "588170", "hfq", now)
+    nav = normalize_nav(pd.DataFrame({"净值日期": ["2025-01-02"], "单位净值": [1], "累计净值": [1], "日增长率": [0]}), "588170", now, "Asia/Shanghai")
+    benchmark = normalize_benchmark(daily_source, "950125", now)
     shares = pd.DataFrame({
         "statistics_date": pd.Series(dtype="datetime64[ns]"),
         "shares_outstanding": pd.Series(dtype="float64"),

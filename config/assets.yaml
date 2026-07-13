@@ -1,23 +1,45 @@
 target:
-  symbol: "588000"
+  symbol: "588170"
+  name: "华夏上证科创板半导体材料设备主题ETF"
   exchange: "SSE"
-  listing_date: "2020-09-28"
+  listing_date: "2025-04-08"
+  underlying_index: "950125"
+  underlying_index_name: "上证科创板半导体材料设备主题指数"
 
-benchmark:
-  symbol: "000688"
-  name: "科创50"
+market_index:
+  symbol: "000300"
+  name: "沪深300"
+
+interest_rate:
+  name: "shibor_overnight"
+  market: "上海银行同业拆借市场"
+  symbol: "Shibor人民币"
+  indicator: "隔夜"
+  publication_time: "12:00:00"
+
+optional_sources:
+  northbound_flow: true
 
 data:
-  start_date: "20200928"
+  frequency: "daily"
+  start_date: "20250408"
   timezone: "Asia/Shanghai"
+  decision_time: "16:00:00"
   raw_format: "parquet"
   curated_format: "parquet"
   # 上交所接口展示的基金份额按“万份”计，Curated 统一换算成“份”。
   sse_share_unit_multiplier: 10000
+  max_age_days:
+    nav: 7
+    shares: 45
+    interest_rate: 7
+
+buy_hold:
+  initial_capital: 1000000
+  transaction_cost_bps: 0
 
 fetch:
   max_retries: 3
   retry_backoff_seconds: 2
   request_interval_seconds: 1
   request_jitter_seconds: 0.5
-

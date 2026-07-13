@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import hashlib
 import json
@@ -43,7 +43,14 @@ def write_raw_snapshot(
 
 
 def read_curated(path: Path) -> pd.DataFrame:
-    return pd.read_parquet(path) if path.exists() else pd.DataFrame()
+    if not path.exists():
+        return pd.DataFrame()
+    try:
+        return pd.read_parquet(path)
+    except Exception as exc:
+        raise RuntimeError(
+            f"cannot read curated file {path}; archive the old data/curated directory and backfill again"
+        ) from exc
 
 
 def upsert_curated(path: Path, incoming: pd.DataFrame, keys: list[str], diff_dir: Path | None = None) -> pd.DataFrame:

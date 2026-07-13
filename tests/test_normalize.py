@@ -23,18 +23,18 @@ def test_daily_maps_columns_preserves_symbol_percentage_and_order() -> None:
 
 def test_nav_percentage_and_conservative_availability() -> None:
     source = pd.DataFrame({"净值日期": ["2025-01-02"], "单位净值": [1.1], "累计净值": [1.2], "日增长率": [1.25], "申购状态": ["开放"], "赎回状态": ["开放"]})
-    result = normalize_nav(source, "588000", NOW, "Asia/Shanghai")
+    result = normalize_nav(source, "588170", NOW, "Asia/Shanghai")
     assert result.loc[0, "nav_return"] == 0.0125
     assert result.loc[0, "available_at"].date() > result.loc[0, "nav_date"].date()
 
 
 def test_documented_units_are_converted() -> None:
     benchmark = pd.DataFrame({"日期": ["2025-01-02"], "开盘": [1], "最高": [2], "最低": [1], "收盘": [2], "成交量": [3], "成交金额": [4]})
-    normalized = normalize_benchmark(benchmark, "000688", NOW)
+    normalized = normalize_benchmark(benchmark, "950125", NOW)
     assert normalized.loc[0, "volume"] == 3_000_000
     assert normalized.loc[0, "amount"] == 400_000_000
-    shares = pd.DataFrame({"基金代码": ["588000"], "统计日期": ["2025-01-02"], "基金份额": [123.4]})
-    normalized_shares = normalize_shares(shares, "588000", NOW, "Asia/Shanghai", 10_000)
+    shares = pd.DataFrame({"基金代码": ["588170"], "统计日期": ["2025-01-02"], "基金份额": [123.4]})
+    normalized_shares = normalize_shares(shares, "588170", NOW, "Asia/Shanghai", 10_000)
     assert normalized_shares.loc[0, "shares_outstanding"] == 1_234_000
     assert normalized_shares.loc[0, "unit"] == "share"
 

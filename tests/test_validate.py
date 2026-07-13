@@ -31,6 +31,6 @@ def test_empty_response_retries_and_cannot_be_saved(tmp_path: Path) -> None:
     with pytest.raises(EmptyResponseError):
         client.fetch("endpoint", {}, set())
     with pytest.raises(ValueError):
-        write_raw_snapshot(tmp_path, "empty", pd.DataFrame(), symbol="588000", interface="endpoint", parameters={}, fetched_at=datetime.now(timezone.utc), provider_version="test")
+        write_raw_snapshot(tmp_path, "empty", pd.DataFrame(), symbol="588170", interface="endpoint", parameters={}, fetched_at=datetime.now(timezone.utc), provider_version="test")
     assert not list(tmp_path.rglob("*.parquet"))
 
